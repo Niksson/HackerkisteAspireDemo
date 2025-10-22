@@ -1,6 +1,12 @@
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+builder.Services.AddHealthChecks()
+    .AddCheck("self", () => HealthCheckResult.Healthy(), ["live"]);
+
 builder.Services.AddProblemDetails();
 
 var app = builder.Build();
@@ -27,6 +33,16 @@ app.MapGet("/weatherforecast", () =>
         .ToArray();
     return forecast;
 });
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapHealthChecks("/health");
+
+    app.MapHealthChecks("/alive", new HealthCheckOptions
+    {
+        Predicate = r => r.Tags.Contains("live")
+    });
+}
 
 await app.RunAsync();
 
