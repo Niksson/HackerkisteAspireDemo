@@ -1,3 +1,5 @@
+using Aspire.Hosting.Lifecycle;
+using AspireHost;
 using Projects;
 
 var builder = DistributedApplication.CreateBuilder(args);
@@ -6,7 +8,7 @@ var redis = builder.AddRedis("redis");
 
 var weatherApi = builder.AddProject<ApiService>("weather-api")
     .WithHttpHealthCheck("/health")
-    .WithReplicas(2);
+    .WithExplicitStart();
 
 builder.AddProject<Frontend>("frontend")
     .WithHttpHealthCheck("/health")
@@ -16,5 +18,7 @@ builder.AddProject<Frontend>("frontend")
     .WaitFor(redis);
 
 builder.AddKubernetesEnvironment("k8s");
+
+builder.Services.AddLifecycleHook<ImmediateStart>();
 
 await builder.Build().RunAsync();
