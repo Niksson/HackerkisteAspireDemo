@@ -2,6 +2,8 @@ using Projects;
 
 var builder = DistributedApplication.CreateBuilder(args);
 
+var redis = builder.AddRedis("redis");
+
 var weatherApi = builder.AddProject<ApiService>("weather-api")
     .WithHttpHealthCheck("/health")
     .WithReplicas(2);
@@ -9,6 +11,8 @@ var weatherApi = builder.AddProject<ApiService>("weather-api")
 builder.AddProject<Frontend>("frontend")
     .WithHttpHealthCheck("/health")
     .WithReference(weatherApi)
-    .WaitFor(weatherApi);
+    .WaitFor(weatherApi)
+    .WithReference(redis)
+    .WaitFor(redis);
 
 await builder.Build().RunAsync();
