@@ -8,7 +8,7 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 
 app.UseExceptionHandler();
-//app.UseHttpsRedirection();
+app.UseHttpsRedirection();
 
 var summaries = new[]
 {
