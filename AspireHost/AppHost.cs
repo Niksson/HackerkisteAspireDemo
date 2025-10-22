@@ -2,9 +2,13 @@ using Projects;
 
 var builder = DistributedApplication.CreateBuilder(args);
 
-var weatherApi = builder.AddProject<ApiService>("weather-api");
+var weatherApi = builder.AddProject<ApiService>("weather-api")
+    .WithHttpHealthCheck("/health")
+    .WithExplicitStart();
 
 builder.AddProject<Frontend>("frontend")
-    .WithEnvironment("WeatherApi:BaseUrl", weatherApi.GetEndpoint("https"));
+    .WithHttpHealthCheck("/health")
+    .WithEnvironment("WeatherApi:BaseUrl", weatherApi.GetEndpoint("https"))
+    .WaitFor(weatherApi);
 
 await builder.Build().RunAsync();
