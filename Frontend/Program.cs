@@ -11,11 +11,12 @@ builder.Services.AddHealthChecks()
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-var weatherApiUrl = builder.Configuration["WeatherApi:BaseUrl"];
+builder.Services.AddServiceDiscovery();
 builder.Services.AddHttpClient<WeatherApiClient>(client =>
     {
-        client.BaseAddress = new(weatherApiUrl);
-    });
+        client.BaseAddress = new("https+http://weather-api");
+    })
+    .AddServiceDiscovery();
 
 var app = builder.Build();
 
