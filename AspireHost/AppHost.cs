@@ -7,7 +7,7 @@ var weatherApi = builder.AddProject<ApiService>("weather-api")
 
 builder.AddProject<Frontend>("frontend")
     .WithHttpHealthCheck("/health")
-    .WithEnvironment("WeatherApi:BaseUrl", weatherApi.GetEndpoint("https"))
+    .WithReference(weatherApi)
     .WaitFor(weatherApi);
 
 await builder.Build().RunAsync();
