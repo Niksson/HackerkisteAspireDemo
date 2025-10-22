@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
     <UserSecretsId>58f6023d-12fb-46b8-8f34-9bfcb16a6433</UserSecretsId>
     <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+    <DockerComposeProjectPath>..\docker-compose.dcproj</DockerComposeProjectPath>
   </PropertyGroup>
 
   <ItemGroup>
