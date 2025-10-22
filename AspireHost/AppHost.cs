@@ -6,6 +6,8 @@ var builder = DistributedApplication.CreateBuilder(args);
 
 var redis = builder.AddRedis("redis");
 
+builder.AddConsul("consul");
+
 var weatherApi = builder.AddProject<ApiService>("weather-api")
     .WithHttpHealthCheck("/health")
     .WithExplicitStart();
