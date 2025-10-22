@@ -15,4 +15,6 @@ builder.AddProject<Frontend>("frontend")
     .WithReference(redis)
     .WaitFor(redis);
 
+builder.AddKubernetesEnvironment("k8s");
+
 await builder.Build().RunAsync();
