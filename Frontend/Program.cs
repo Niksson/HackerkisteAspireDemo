@@ -8,6 +8,8 @@ using OpenTelemetry.Trace;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.AddRedisOutputCache("redis");
+
 builder.Services.AddOpenTelemetry()
     .WithMetrics(metrics =>
     {
